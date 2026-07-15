@@ -1,0 +1,100 @@
+<section style="margin-bottom: 24px;">
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: stretch;">
+
+    <!-- Tool Conditions -->
+    <div [style.background]="C.card" [style.border]="'1px solid ' + C.border" style="border-radius: 12px; padding: 16px; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box;">
+      <div [style.color]="C.textMuted" style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">Tool Conditions</div>
+
+      <div style="display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px;">
+        <div *ngFor="let tool of toolConditions"
+             [style.borderTop]="'2px solid ' + toolColor(tool)"
+             [style.border]="'1px solid ' + C.border"
+             [style.flex]="tileFlex"
+             style="min-width: 0; display: flex; flex-direction: column; background: rgba(255,255,255,0.022); border-radius: 10px; padding: 14px 14px 12px;">
+
+          <div [style.color]="C.textSec" style="font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px;">
+            {{ tool.label }}
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <app-tool-condition-gauge [value]="tool.value" [status]="tool.status" [compact]="true"></app-tool-condition-gauge>
+
+            <div *ngIf="tool.quality as quality" style="flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+              <div [style.color]="C.textMuted" style="font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Quality</div>
+              <div [style.background]="triColor(qualityOverall(quality)) + '18'"
+                   [style.border]="'1px solid ' + triColor(qualityOverall(quality)) + '40'"
+                   style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; align-self: flex-start;">
+                <div [style.background]="triColor(qualityOverall(quality))" style="width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;"></div>
+                <span [style.color]="triColor(qualityOverall(quality))" style="font-size: 11px; font-weight: 700;">{{ overallLabel(qualityOverall(quality)) }}</span>
+              </div>
+              <div style="display: flex; flex-direction: column;">
+                <div *ngFor="let r of qualityDetails(quality); let last = last"
+                     [style.borderBottom]="!last ? ('1px solid ' + C.border + '50') : 'none'"
+                     style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0;">
+                  <span [style.color]="C.textMuted" style="font-size: 10px;">{{ r.label }}</span>
+                  <div style="display: flex; align-items: center; gap: 5px;">
+                    <span [style.color]="triColor(r.status)" style="font-size: 11px; font-weight: 600;">{{ r.value }}{{ r.unit }}</span>
+                    <div [style.background]="triColor(r.status)" style="width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ng-container *ngIf="tool.rul as rul">
+            <div [style.background]="C.border" style="height: 1px; margin: 10px 0;"></div>
+            <div>
+              <div [style.color]="C.textMuted" style="font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Remaining Useful Life</div>
+              <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 5px;">
+                <span [style.color]="C.amber" style="font-size: 24px; font-weight: 700; line-height: 1;">{{ rul.hoursRemaining }}</span>
+                <span [style.color]="C.textSec" style="font-size: 12px;">hrs</span>
+                <span [style.color]="C.textMuted" style="margin-left: auto; font-size: 10px;">/ {{ rul.maxHours }}h</span>
+              </div>
+              <div style="height: 3px; border-radius: 2px; background: rgba(255,255,255,0.07); margin-bottom: 4px;">
+                <div [style.width.%]="rul.progressPct"
+                     [style.background]="'linear-gradient(90deg, ' + C.amber + ', ' + C.red + ')'"
+                     style="height: 100%; border-radius: 2px;"></div>
+              </div>
+              <div [style.color]="C.textMuted" style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 7px;">
+                <span>0h</span><span>{{ rul.progressPct }}% consumed</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 7px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2);">
+                <lucide-angular [img]="ClockIcon" [size]="10" [color]="C.amber"></lucide-angular>
+                <span [style.color]="C.amber" style="font-size: 10px;">Change in <strong>{{ rul.changeRecommendedIn }}</strong></span>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Machine Parameters -->
+    <div [style.background]="C.card" [style.border]="'1px solid ' + C.border" style="border-radius: 12px; padding: 16px;">
+      <div [style.color]="C.textMuted" style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">Machine Parameters</div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div *ngFor="let row of paramRows" style="display: flex; flex-direction: column; gap: 3px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span [style.color]="C.textSec" style="font-size: 11px;">{{ row.label }}</span>
+            <span [style.color]="C.text" style="font-size: 12px; font-weight: 600;">
+              {{ row.value }} <span [style.color]="C.textMuted" style="font-size: 10px; font-weight: 400;">{{ row.unit }}</span>
+            </span>
+          </div>
+          <div style="height: 3px; border-radius: 2px; background: rgba(255,255,255,0.06);">
+            <div [style.width.%]="paramPct(row) > 100 ? 100 : paramPct(row)"
+                 [style.background]="paramBarColor(row)"
+                 style="height: 100%; border-radius: 2px; transition: width 0.4s;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span [style.color]="deltaColor(row.delta)" style="font-size: 11px; display: flex; align-items: center; gap: 3px;">
+              <lucide-angular [img]="deltaIcon(row.delta)" [size]="11"></lucide-angular>
+              {{ row.delta > 0 ? '+' : '' }}{{ row.delta }} {{ row.unit }}
+            </span>
+            <span [style.color]="C.textMuted" style="font-size: 10px;">Nom: {{ row.nominal }} {{ row.unit }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

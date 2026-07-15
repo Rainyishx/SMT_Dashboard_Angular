@@ -1,0 +1,19 @@
+# Keep source code! (do NOT ignore src/)
+# src/
+
+# Typical junk to ignore
+node_modules
+.git
+.gitignore
+docker-compose*.yml
+*.log
+*.tmp
+*.env
+**/.vscode
+**/.idea
+coverage
+.e2e
+.angular/cache
+
+# Optional: ignore host-built dist (we re-build inside Docker anyway)
+dist

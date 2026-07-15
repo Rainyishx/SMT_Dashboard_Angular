@@ -1,0 +1,39 @@
+<div style="margin-top: 32px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; margin-bottom: 20px;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); display: flex; align-items: center; justify-content: center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" [attr.stroke]="C.blue" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+        </div>
+        <h2 [style.color]="C.text" style="font-size: 18px; font-weight: 700; margin: 0;">Machine Run-to-Failure: Historical Wear Trends</h2>
+      </div>
+      <p [style.color]="C.textSec" style="font-size: 13px; margin: 0;">Tool wear progression per historical run — failure threshold 0.8 mm</p>
+    </div>
+    <div [style.border]="'1px solid ' + C.border" style="text-align: right; background: #080e1f; border-radius: 10px; padding: 10px 16px; flex-shrink: 0;">
+      <div [style.color]="C.textMuted" style="font-size: 11px; margin-bottom: 3px;">AVG TOOL LIFE (MTTF)</div>
+      <div [style.color]="C.blue" style="font-size: 22px; font-weight: 700;">31.2 hrs</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+    <div style="flex: 1 1 320px; min-width: 0; height: 280px;" echarts [options]="chartOption" [autoResize]="true"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 7px; padding-top: 8px; flex-shrink: 0; flex-wrap: wrap;">
+      <div [style.color]="C.textMuted" style="font-size: 11px; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.06em;">Historical Runs</div>
+      <div *ngFor="let run of RUN_CONFIGS" [style.color]="C.textSec" style="display: flex; align-items: center; gap: 7px; font-size: 12px;">
+        <svg width="20" height="8" style="flex-shrink: 0;">
+          <line x1="0" y1="4" x2="20" y2="4" [attr.stroke]="run.color" stroke-width="2" [attr.stroke-dasharray]="run.dashed ? '4 4' : 'none'" />
+        </svg>
+        <span>Run {{ run.id }} <span [style.color]="C.textMuted">({{ run.failureTime }}h)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15);">
+    <p [style.color]="C.textSec" style="font-size: 12px; margin: 0;">
+      <strong [style.color]="C.blue">Interpretation:</strong> Run 1 (7h) is an early failure event consistent with the 10% early-failure rate in the RUL distribution. The MTTF of 31.2h aligns with avg tool life, while the median failure at ~28–29h reflects the right-skewed distribution driven by the longer-lived runs.
+    </p>
+  </div>
+</div>

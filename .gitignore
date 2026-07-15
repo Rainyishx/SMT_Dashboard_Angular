@@ -1,0 +1,32 @@
+# Angular build artifacts
+dist/
+.angular/
+tmp/
+out-tsc/
+coverage/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.launch
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+testem.log
+
+# Kendo license & docs
+kendo-ui-license.txt
+README.pdf

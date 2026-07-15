@@ -1,0 +1,51 @@
+<h1 class="navigation-header">Navigation</h1>
+
+<kendo-tilelayout
+  class="mt-1"
+  [columns] = "1"
+  [reorderable]="true"
+  (reorder)="onDisableReorder($event)"
+>
+
+  <kendo-tilelayout-item *ngFor="let item of sideBarItems; index as index"
+                         [row]="item.row"
+                         [col]="item.column" style="width:95%;height:95%">
+    <kendo-tilelayout-item-header (click)="click(index, $event)" style="padding: 3rem 0; display: flex; align-items: center;">
+      <div class="row" style="width: 100%; display: flex; align-items: center; justify-content: center;">
+        <div class="col-md-6" *ngIf="item.img" style="display: flex; align-items: center; justify-content: center;">
+          <!-- <img alt='' class="k-card-image" draggable="false" src='{{ "../../../../" + image_path + item.img  }}'  style="width: 50%;" /> -->
+        <img
+  class="k-card-image"
+  alt=""
+  draggable="false"
+  [src]="'assets/img/' + item.img"
+  style="width:70%"
+/>
+        </div>
+        <div [ngClass]="item.img ? 'col-md-6' : 'col-md-12'" style="display: flex; align-items: center; justify-content: center;">
+          <h3 style="text-align: center; font-size: 2.5rem; font-weight: bold; white-space: nowrap;">{{item.name}}</h3>
+        </div>
+      </div>
+    </kendo-tilelayout-item-header>
+
+  </kendo-tilelayout-item>
+
+  <!-- <kendo-tilelayout-item
+
+    [row]="1"
+    [col]="1"
+    [reorderable]="false"
+    [rowSpan]="1"
+    [colSpan]="2"
+  > -->
+    <!-- <kendo-tilelayout-item-header class="center-four">
+        <h3 class="k-icon k-i-overlap"></h3>
+        <h3>Drag the screens here to view</h3>
+    </kendo-tilelayout-item-header>
+    <kendo-tilelayout-item-body>
+
+    </kendo-tilelayout-item-body> -->
+  <!-- </kendo-tilelayout-item> -->
+
+
+</kendo-tilelayout>

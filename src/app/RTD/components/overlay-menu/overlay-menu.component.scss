@@ -1,0 +1,29 @@
+.navigation-header {
+  margin: auto;
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+}
+
+.center-four {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+::ng-deep .overlay-menu .k-tilelayout-item-header {
+  padding: 10rem 0;
+  background-color: rgba(34, 42, 66, 0.5) !important;
+  height: 100%;
+}
+
+::ng-deep .dark-mode .k-tilelayout .k-card{
+  border-radius: 45px
+}
+
+.wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 250px;
+}

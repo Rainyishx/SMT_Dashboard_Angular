@@ -1,0 +1,326 @@
+import { RoleTypes } from '@dis/auth/roles.enum';
+// Will allow show/hide of links in sidebar when sign-on flow is implemented
+
+export const config = [
+  // Add navigation group here
+  // {
+  //   group: 'Navigation Group 1',
+  //   // Add navigation items here
+  //   items: [
+  //     {
+  //       name: 'Sample',
+  //       icon: 'crosstab',
+  //       link: './sample',
+  //       elevation: [RoleTypes.ROLE_MANAGER, RoleTypes.ROLE_USER] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+  //     },
+  //     {
+  //       name: 'Sample 2',
+  //       icon: 'crosstab',
+  //       link: './sample2',
+  //       elevation: [RoleTypes.ROLE_MANAGER, RoleTypes.ROLE_USER]
+  //     }
+  //   ]
+  // },
+  // {
+  //   group: 'Navigation Group 2',
+  //   items: [
+  //     {
+  //       name: 'Login',
+  //       icon: 'login',
+  //       link: './login',
+  //       elevation: [RoleTypes.ROLE_ADMIN]
+  //     }
+  //   ]
+  // },
+  {
+    group: 'Navigation Group 1',
+    // Add navigation items here
+    items: [
+      {
+        name: 'Live Mode',
+        icon: 'crosstab',
+        link: './dashboard',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      },
+      {
+        name: 'Dashboard Sample 2',
+        icon: 'crosstab',
+        link: './dashboard-two',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 3',
+        icon: 'crosstab',
+        link: './dashboard-three',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Table',
+        icon: 'crosstab',
+        link: './table',
+        elevation: []
+      },
+
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      },
+      {
+        name: 'Resource Tracking',
+        icon: 'crosstab',
+        link: './machine-alerts',
+        elevation: []
+      },
+      {
+        name: 'Resource Health',
+        icon: 'crosstab',
+        link: './production-status',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+
+    ]
+  },
+  {
+    group: 'Navigation Group 2',
+    // Add navigation items here
+    items: [
+      {
+        name: 'Dashboard Sample 1',
+        icon: 'crosstab',
+        link: './dashboard-one',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 2',
+        icon: 'crosstab',
+        link: './dashboard-two',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 3',
+        icon: 'crosstab',
+        link: './dashboard-three',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Table',
+        icon: 'crosstab',
+        link: './table',
+        elevation: []
+      },
+      {
+        name: 'Input Field',
+        icon: 'crosstab',
+        link: './input-field',
+        elevation: []
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      }
+    ]
+  },
+  {
+    group: 'Navigation Group 3',
+    // Add navigation items here
+    items: [
+      {
+        name: 'Dashboard Sample 1',
+        icon: 'crosstab',
+        link: './dashboard-one',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 2',
+        icon: 'crosstab',
+        link: './dashboard-two',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 3',
+        icon: 'crosstab',
+        link: './dashboard-three',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Table',
+        icon: 'crosstab',
+        link: './table',
+        elevation: []
+      },
+      {
+        name: 'Input Field',
+        icon: 'crosstab',
+        link: './input-field',
+        elevation: []
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      }
+    ]
+  },
+  {
+    group: 'Navigation Group 4',
+    // Add navigation items here
+    items: [
+      {
+        name: 'Dashboard Sample 1',
+        icon: 'crosstab',
+        link: './dashboard-one',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 2',
+        icon: 'crosstab',
+        link: './dashboard-two',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 3',
+        icon: 'crosstab',
+        link: './dashboard-three',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Table',
+        icon: 'crosstab',
+        link: './table',
+        elevation: []
+      },
+      {
+        name: 'Input Field',
+        icon: 'crosstab',
+        link: './input-field',
+        elevation: []
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      }
+    ]
+  },{
+    group: 'Navigation Group 5',
+    // Add navigation items here
+    items: [
+      {
+        name: 'Dashboard Sample 1',
+        icon: 'crosstab',
+        link: './dashboard-one',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 2',
+        icon: 'crosstab',
+        link: './dashboard-two',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 3',
+        icon: 'crosstab',
+        link: './dashboard-three',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Table',
+        icon: 'crosstab',
+        link: './table',
+        elevation: []
+      },
+      {
+        name: 'Input Field',
+        icon: 'crosstab',
+        link: './input-field',
+        elevation: []
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      }
+    ]
+  },
+  {
+    group: 'Navigation Group 6',
+    // Add navigation items here
+    items: [
+      {
+        name: 'Dashboard Sample 1',
+        icon: 'crosstab',
+        link: './dashboard-one',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 2',
+        icon: 'crosstab',
+        link: './dashboard-two',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Dashboard Sample 3',
+        icon: 'crosstab',
+        link: './dashboard-three',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'Table',
+        icon: 'crosstab',
+        link: './table',
+        elevation: []
+      },
+      {
+        name: 'Input Field',
+        icon: 'crosstab',
+        link: './input-field',
+        elevation: []
+      },
+      {
+        name: 'Form Filling',
+        icon: 'crosstab',
+        link: './form-filling',
+        elevation: []
+      }
+    ]
+  },
+  {
+    group: 'Philips',
+    items: [
+      {
+        name: 'SMT Predictive Maintenance Dashboard',
+        icon: 'graph',
+        img: '',
+        link: './dashboard',
+        elevation: [] // Specify user roles allowed to see this link: NOT YET IMPLEMENTED
+      },
+      {
+        name: 'SMT Predictive Maintenance Dashboard v2',
+        icon: 'graph',
+        img: '',
+        link: './dashboard_2',
+        elevation: []
+      },
+
+    ]
+  },
+];

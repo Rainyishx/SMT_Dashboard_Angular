@@ -1,0 +1,136 @@
+<div class="">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-3">Production Tracking</h1>
+      <div class="row col-12 pe-3 mt-5 mb-5">
+
+        <kendo-chart style="height: 30vh">
+          <kendo-chart-legend position="bottom" orientation="horizontal">
+          </kendo-chart-legend>
+          <kendo-chart-axis-defaults
+            [line]="minorGridLines"
+            [majorGridLines]="minorGridLines"
+          ></kendo-chart-axis-defaults>
+          <kendo-chart-value-axis>
+            <kendo-chart-value-axis-item
+              [name]="yAxisTitle"
+              [title]="{ text: yAxisTitle}"
+
+            >
+            </kendo-chart-value-axis-item>
+          </kendo-chart-value-axis>
+          <kendo-chart-tooltip>
+            <ng-template kendoChartSeriesTooltipTemplate let-value="value"  style="color: white; background: black;">
+              <div >
+                Actual: {{ value.q3 }}<br>
+                Plan: {{ value.median }}
+              </div>
+
+            </ng-template>
+          </kendo-chart-tooltip>
+          <kendo-chart-title text="Output Tracking (Plan vs. Actual)"></kendo-chart-title>>
+          <kendo-chart-category-axis>
+            <kendo-chart-category-axis-item [title]="{ text: 'Days' }"  [categories]="labels">
+            </kendo-chart-category-axis-item>
+          </kendo-chart-category-axis>
+          <kendo-chart-series>
+<!--            <kendo-chart-series-item-->
+<!--              type="column"-->
+<!--              [stack] = "true"-->
+
+<!--              [data]="planned"-->
+<!--            >-->
+<!--            </kendo-chart-series-item>-->
+<!--            <kendo-chart-series-item-->
+<!--              type="column"-->
+<!--              [color] = '"rgba(10,10,233,0.5)"'-->
+<!--              [gap]="0"-->
+<!--              [data]="actual"-->
+<!--            >-->
+<!--            </kendo-chart-series-item>-->
+            <kendo-chart-series-item type="boxPlot" [data]="planned"
+                                     categoryField="year"
+                                     q1Field="q1"
+                                     q3Field="q3"
+                                     [mean]="{ color: 'transparent' }"
+                                     [median]="{ color: 'yellow' }"
+                                     [whiskers]="{ color: 'transparent' }"
+                                     [outliers]="{ border: { color: 'transparent' } }">
+            </kendo-chart-series-item>
+          </kendo-chart-series>
+        </kendo-chart>
+        <div class="row co1-12 d-flex justify-content-center text-center">
+          <span style="width: auto" class="d-flex align-items-center">
+            <div class="d-inline-block" style="background: yellow; border-radius: 50%; height: 1rem; width: 1rem;"></div>
+            <span> &nbsp;- Plan </span>
+          </span>
+          <span style="width: auto" class="d-flex align-items-center">
+            <div class="d-inline-block" style="background: #1D8CF8; border-radius: 50%; height: 1rem; width: 1rem;"></div>
+            <span> &nbsp;- Actual </span>
+          </span>
+        </div>
+
+      </div>
+      <div class="row col-12 pe-3 mt-5">
+
+        <kendo-chart style="height: 30vh;">
+          <kendo-chart-axis-defaults
+            [line]="minorGridLines"
+            [majorGridLines]="minorGridLines"
+          ></kendo-chart-axis-defaults>
+
+          <kendo-chart-value-axis>
+            <kendo-chart-value-axis-item
+              [name]="yAxisTitle"
+              [title]="{ text: yAxisTitle}"
+
+            >
+            </kendo-chart-value-axis-item>
+          </kendo-chart-value-axis>
+
+          <kendo-chart-tooltip>
+            <ng-template kendoChartSeriesTooltipTemplate let-value="value"  style="color: white; background: black;">
+              <div >
+                Actual: {{ value.q3 }}<br>
+                Plan: {{ value.median }}
+              </div>
+
+            </ng-template>
+          </kendo-chart-tooltip>
+
+          <kendo-chart-legend position="bottom" orientation="horizontal">
+          </kendo-chart-legend>
+          <kendo-chart-title text="Cumulative Output Tracking (Plan vs. Actual)"></kendo-chart-title>>
+          <kendo-chart-category-axis>
+            <kendo-chart-category-axis-item [title]="{ text: 'Days' }" [categories]="labels">
+            </kendo-chart-category-axis-item>
+          </kendo-chart-category-axis>
+          <kendo-chart-series>
+            <kendo-chart-series-item type="boxPlot" [data]="actual"
+                                     categoryField="year"
+                                     q1Field="q1"
+                                     q3Field="q3"
+                                     [mean]="{ color: 'transparent' }"
+                                     [median]="{ color: 'yellow' }"
+                                     [whiskers]="{ color: 'transparent' }"
+                                     [outliers]="{ border: { color: 'transparent' } }">
+            </kendo-chart-series-item>
+          </kendo-chart-series>
+        </kendo-chart>
+
+        <div class="row co1-12 d-flex justify-content-center text-center">
+          <span style="width: auto" class="d-flex align-items-center">
+            <div class="d-inline-block" style="background: yellow; border-radius: 50%; height: 1rem; width: 1rem;"></div>
+            <span> &nbsp;- Plan </span>
+          </span>
+          <span style="width: auto" class="d-flex align-items-center">
+            <div class="d-inline-block" style="background: #1D8CF8; border-radius: 50%; height: 1rem; width: 1rem;"></div>
+            <span> &nbsp;- Actual </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>

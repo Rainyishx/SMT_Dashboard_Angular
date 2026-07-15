@@ -1,0 +1,428 @@
+<div class="dashboard-container">
+  <!-- First Row: Machine Info + Machine Status -->
+  <div class="dashboard-row first-row">
+    <!-- Card 1: Machine Info & RUL -->
+    <section class="card machine-info-card">
+      <div class="card-header">
+        <h2>Machine Overview</h2>
+      </div>
+      <div class="card-body">
+        <div class="machine-info-content">
+          <!-- Left: Machine Photo & Name -->
+          <div class="machine-identity">
+            <h3 class="machine-name">{{ machineName }}</h3>
+            <div class="machine-photo-wrapper">
+              <!-- Placeholder when no photo -->
+              <svg *ngIf="!machinePhoto" class="placeholder-icon" viewBox="0 0 64 64" fill="none">
+                <!-- CNC Machine Icon -->
+                <rect x="8" y="20" width="48" height="36" rx="4" stroke="currentColor" stroke-width="2" fill="none"/>
+                <rect x="14" y="26" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <circle cx="44" cy="33" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <line x1="44" y1="27" x2="44" y2="33" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="12" y="44" width="40" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+                <!-- Control Panel -->
+                <rect x="16" y="8" width="32" height="10" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <circle cx="22" cy="13" r="2" fill="currentColor" opacity="0.5"/>
+                <circle cx="30" cy="13" r="2" fill="currentColor" opacity="0.5"/>
+                <rect x="36" y="11" width="8" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+              </svg>
+              <img *ngIf="machinePhoto" [src]="machinePhoto" alt="Machine" class="machine-photo" />
+            </div>
+          </div>
+
+          <!-- Right: Component RUL Gauges -->
+          <div class="rul-section">
+            <h3 class="rul-title">Remaining Useful Life</h3>
+            <div class="rul-gauges">
+              <div class="rul-gauge" *ngFor="let comp of components">
+                <div class="water-gauge-container">
+                  <!-- SVG Circle with Water Level -->
+                  <svg
+                    [attr.width]="gaugeSize"
+                    [attr.height]="gaugeSize"
+                    [attr.viewBox]="'0 0 ' + gaugeSize + ' ' + gaugeSize"
+                    class="water-gauge-svg">
+
+                    <!-- Define gradient and masks -->
+                    <defs>
+                      <!-- Fixed gradient: top (100%) = green, bottom (0%) = red -->
+                      <linearGradient [attr.id]="'waterGradient-' + comp.id" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop
+                          *ngFor="let stop of getGradientStops()"
+                          [attr.offset]="stop.offset"
+                          [attr.stop-color]="stop.color" />
+                      </linearGradient>
+
+                      <!-- Radial gradient for glass shine effect -->
+                      <radialGradient [attr.id]="'glassShine-' + comp.id" cx="30%" cy="30%" r="50%">
+                        <stop offset="0%" stop-color="rgba(255, 255, 255, 0.4)" />
+                        <stop offset="50%" stop-color="rgba(255, 255, 255, 0.1)" />
+                        <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
+                      </radialGradient>
+
+                      <!-- Glow filter for outer glow effect -->
+                      <filter [id]="'glow-' + comp.id" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                          <feMergeNode in="coloredBlur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+
+                      <!-- Inner shadow filter -->
+                      <filter [id]="'innerShadow-' + comp.id">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                        <feOffset dx="0" dy="2" result="offsetblur"/>
+                        <feComponentTransfer>
+                          <feFuncA type="linear" slope="0.5"/>
+                        </feComponentTransfer>
+                        <feMerge>
+                          <feMergeNode/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+
+                      <!-- Clip path for circular shape -->
+                      <clipPath [id]="'circleClip-' + comp.id">
+                        <circle [attr.cx]="gaugeSize / 2" [attr.cy]="gaugeSize / 2" [attr.r]="gaugeSize / 2 - 2" />
+                      </clipPath>
+
+                      <!-- Mask to show only water level part with wave -->
+                      <mask [id]="'waterMask-' + comp.id">
+                        <path
+                          [attr.d]="getWaveMaskPath(comp.rul)"
+                          fill="white" />
+                      </mask>
+                    </defs>
+
+                    <!-- Background circle -->
+                    <circle
+                      [attr.cx]="gaugeSize / 2"
+                      [attr.cy]="gaugeSize / 2"
+                      [attr.r]="gaugeSize / 2 - 2"
+                      class="gauge-background" />
+
+                    <!-- Water fill with fixed gradient, masked by water level -->
+                    <rect
+                      x="0"
+                      y="0"
+                      [attr.width]="gaugeSize"
+                      [attr.height]="gaugeSize"
+                      [attr.fill]="'url(#waterGradient-' + comp.id + ')'"
+                      [attr.clip-path]="'url(#circleClip-' + comp.id + ')'"
+                      [attr.mask]="'url(#waterMask-' + comp.id + ')'"
+                      class="water-fill" />
+
+                    <!-- Water surface line with wave effect -->
+                    <g [attr.clip-path]="'url(#circleClip-' + comp.id + ')'">
+                      <path
+                        [attr.d]="getWavePath(comp.rul)"
+                        class="water-wave"
+                        [attr.stroke]="getWaveColor(comp.rul)"
+                        fill="none"
+                        stroke-width="2"
+                        opacity="0.6" />
+                    </g>
+
+                    <!-- Glass shine overlay -->
+                    <ellipse
+                      [attr.cx]="gaugeSize * 0.35"
+                      [attr.cy]="gaugeSize * 0.28"
+                      [attr.rx]="gaugeSize * 0.25"
+                      [attr.ry]="gaugeSize * 0.35"
+                      [attr.fill]="'url(#glassShine-' + comp.id + ')'"
+                      [attr.clip-path]="'url(#circleClip-' + comp.id + ')'"
+                      class="glass-shine" />
+
+                    <!-- Border circle -->
+                    <circle
+                      [attr.cx]="gaugeSize / 2"
+                      [attr.cy]="gaugeSize / 2"
+                      [attr.r]="gaugeSize / 2 - 2"
+                      class="gauge-border" />
+
+                    <!-- Value text with shadow -->
+                    <text
+                      [attr.x]="gaugeSize / 2"
+                      [attr.y]="gaugeSize / 2 + 2"
+                      class="gauge-value-shadow">
+                      {{ comp.rul | number:'1.0-0' }}%
+                    </text>
+                    <text
+                      [attr.x]="gaugeSize / 2"
+                      [attr.y]="gaugeSize / 2"
+                      class="gauge-value">
+                      {{ comp.rul | number:'1.0-0' }}%
+                    </text>
+                  </svg>
+
+                  <!-- Label -->
+                  <div class="gauge-label">{{ comp.id }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 2: Machine Status -->
+    <section class="card machine-status-card">
+      <div class="card-header">
+        <h2>Machine Status</h2>
+      </div>
+      <div class="card-body">
+        <div class="status-grid">
+          <!-- RPM -->
+          <div class="status-item">
+            <div class="status-icon rpm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </div>
+            <div class="status-info">
+              <span class="status-label">RPM</span>
+              <span class="status-value rpm">{{ machineStatus.rpm }}</span>
+            </div>
+          </div>
+
+          <!-- Feed Rate -->
+          <div class="status-item">
+            <div class="status-icon feedrate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+            <div class="status-info">
+              <span class="status-label">Feed Rate</span>
+              <span class="status-value feedrate">{{ machineStatus.feedRate }}</span>
+              <span class="status-unit feedrate">mm/min</span>
+            </div>
+          </div>
+
+          <!-- Tool No -->
+          <div class="status-item">
+            <div class="status-icon tool">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <div class="status-info">
+              <span class="status-label">Tool No.</span>
+              <span class="status-value tool">{{ machineStatus.toolNo }}</span>
+            </div>
+          </div>
+
+          <!-- Program No. (showing ToolName from data) -->
+          <div class="status-item">
+            <div class="status-icon program">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <line x1="10" y1="9" x2="8" y2="9"></line>
+              </svg>
+            </div>
+            <div class="status-info">
+              <span class="status-label">Program No.</span>
+              <span class="status-value program">{{ machineStatus.toolName }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Second Row: Sensor Data Card -->
+  <section class="card sensor-data-card">
+    <div class="card-header">
+      <div class="tab-nav main-tabs">
+        <button class="tab-btn" [class.active]="activeSensorTab === 'realtime'" (click)="activeSensorTab = 'realtime'">
+          Real-time Signals
+        </button>
+        <button class="tab-btn" [class.active]="activeSensorTab === 'ae'" (click)="activeSensorTab = 'ae'">
+          AE
+        </button>
+      </div>
+
+      <!-- Real-time Signals Sub-tabs (Raw / FFT) -->
+      <div class="sub-tab-nav" *ngIf="activeSensorTab === 'realtime'">
+        <button class="sub-tab-btn" [class.active]="realtimeDataType === 'raw'" (click)="realtimeDataType = 'raw'">
+          Raw
+        </button>
+        <button class="sub-tab-btn" [class.active]="realtimeDataType === 'fft'" (click)="realtimeDataType = 'fft'">
+          FFT
+        </button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <!-- Real-time Vibration Charts (Raw) -->
+      <div class="charts-container" *ngIf="activeSensorTab === 'realtime' && realtimeDataType === 'raw'">
+        <!-- X Axis -->
+        <div class="chart-group">
+          <h4 class="chart-title">X Axis Vibration</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getVibrationYAxisLabels('x').top }}</span>
+                <span>{{ getVibrationYAxisLabels('x').middle }}</span>
+                <span>{{ getVibrationYAxisLabels('x').bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <line *ngIf="getVibrationZeroLineY('x') >= 0" class="grid-line zero-line" x1="0" [attr.y1]="getVibrationZeroLineY('x')" x2="402" [attr.y2]="getVibrationZeroLineY('x')"></line>
+                  <path class="chart-line x-line" [attr.d]="getVibrationPath('x')"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Y Axis -->
+        <div class="chart-group">
+          <h4 class="chart-title">Y Axis Vibration</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getVibrationYAxisLabels('y').top }}</span>
+                <span>{{ getVibrationYAxisLabels('y').middle }}</span>
+                <span>{{ getVibrationYAxisLabels('y').bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <line *ngIf="getVibrationZeroLineY('y') >= 0" class="grid-line zero-line" x1="0" [attr.y1]="getVibrationZeroLineY('y')" x2="402" [attr.y2]="getVibrationZeroLineY('y')"></line>
+                  <path class="chart-line y-line" [attr.d]="getVibrationPath('y')"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Z Axis -->
+        <div class="chart-group">
+          <h4 class="chart-title">Z Axis Vibration</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getVibrationYAxisLabels('z').top }}</span>
+                <span>{{ getVibrationYAxisLabels('z').middle }}</span>
+                <span>{{ getVibrationYAxisLabels('z').bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <line *ngIf="getVibrationZeroLineY('z') >= 0" class="grid-line zero-line" x1="0" [attr.y1]="getVibrationZeroLineY('z')" x2="402" [attr.y2]="getVibrationZeroLineY('z')"></line>
+                  <path class="chart-line z-line" [attr.d]="getVibrationPath('z')"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-time FFT Charts (FFT) -->
+      <div class="charts-container" *ngIf="activeSensorTab === 'realtime' && realtimeDataType === 'fft'">
+        <!-- X Axis FFT -->
+        <div class="chart-group">
+          <h4 class="chart-title">X Axis - FFT</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getFFTYAxisLabels('x').top }}</span>
+                <span>{{ getFFTYAxisLabels('x').middle }}</span>
+                <span>{{ getFFTYAxisLabels('x').bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart fft-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <path class="chart-fill x-fill" [attr.d]="getFFTPath('x') + ' L 400,120 L 0,120 Z'"></path>
+                  <path class="chart-line x-line" [attr.d]="getFFTPath('x')"></path>
+                </svg>
+                <div class="x-axis">
+                  <span *ngFor="let label of getFFTXAxisLabels('x')">{{ label }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Y Axis FFT -->
+        <div class="chart-group">
+          <h4 class="chart-title">Y Axis - FFT</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getFFTYAxisLabels('y').top }}</span>
+                <span>{{ getFFTYAxisLabels('y').middle }}</span>
+                <span>{{ getFFTYAxisLabels('y').bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart fft-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <path class="chart-fill y-fill" [attr.d]="getFFTPath('y') + ' L 400,120 L 0,120 Z'"></path>
+                  <path class="chart-line y-line" [attr.d]="getFFTPath('y')"></path>
+                </svg>
+                <div class="x-axis">
+                  <span *ngFor="let label of getFFTXAxisLabels('y')">{{ label }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Z Axis FFT -->
+        <div class="chart-group">
+          <h4 class="chart-title">Z Axis - FFT</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getFFTYAxisLabels('z').top }}</span>
+                <span>{{ getFFTYAxisLabels('z').middle }}</span>
+                <span>{{ getFFTYAxisLabels('z').bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart fft-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <path class="chart-fill z-fill" [attr.d]="getFFTPath('z') + ' L 400,120 L 0,120 Z'"></path>
+                  <path class="chart-line z-line" [attr.d]="getFFTPath('z')"></path>
+                </svg>
+                <div class="x-axis">
+                  <span *ngFor="let label of getFFTXAxisLabels('z')">{{ label }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AE Raw Data Chart (only one chart) -->
+      <div class="charts-container ae-single" *ngIf="activeSensorTab === 'ae'">
+        <!-- AE Sensor - Raw -->
+        <div class="chart-group ae-full-width">
+          <h4 class="chart-title">AE Sensor - Raw</h4>
+          <div class="chart-item">
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <span>{{ getAEYAxisLabels().top }}</span>
+                <span>{{ getAEYAxisLabels().middle }}</span>
+                <span>{{ getAEYAxisLabels().bottom }}</span>
+              </div>
+              <div class="chart-area">
+                <svg class="line-chart" viewBox="-2 0 404 120" preserveAspectRatio="none">
+                  <line class="axis-line" x1="0" y1="0" x2="0" y2="120"></line>
+                  <line class="grid-line center" x1="0" y1="60" x2="402" y2="60"></line>
+                  <path class="chart-line ae1-line" [attr.d]="getAERawPath()"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

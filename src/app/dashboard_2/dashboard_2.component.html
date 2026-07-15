@@ -1,0 +1,11 @@
+<div style="min-height: 100vh; background: #050914; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #e2e8f0;">
+  <app-header></app-header>
+
+  <main style="padding: 24px 28px; max-width: 1920px; margin: 0 auto;">
+    <app-metrics-section [toolConditions]="toolConditions"></app-metrics-section>
+    <app-tool-wear-chart (openRulModal)="openRulModal()"></app-tool-wear-chart>
+    <app-sensor-grid></app-sensor-grid>
+  </main>
+
+  <app-rul-modal [open]="showRULModal" (closed)="closeRulModal()"></app-rul-modal>
+</div>

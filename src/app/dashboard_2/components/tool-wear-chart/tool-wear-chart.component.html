@@ -1,0 +1,75 @@
+<section style="margin-bottom: 24px; width: 100%; min-width: 0; box-sizing: border-box;">
+  <div [style.background]="C.card" [style.border]="'1px solid ' + C.border" style="border-radius: 12px; padding: 24px; width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden;">
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+          <h2 [style.color]="C.text" style="font-size: 16px; font-weight: 700; margin: 0;">Predictive Tool Wear Analysis</h2>
+          <span [style.color]="C.blue" style="font-size: 10px; font-weight: 600; letter-spacing: 0.08em; background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.25); padding: 2px 8px; border-radius: 4px;">LIVE</span>
+        </div>
+        <p [style.color]="C.textSec" style="font-size: 12px; margin: 0;">Current Cutting vs. Failure Threshold</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button *ngFor="let t of rangeButtons; let i = index"
+                [style.border]="'1px solid ' + (i === activeRangeIdx ? C.blue : C.border)"
+                [style.background]="i === activeRangeIdx ? 'rgba(59,130,246,0.15)' : 'transparent'"
+                [style.color]="i === activeRangeIdx ? C.blue : C.textSec"
+                [style.fontWeight]="i === activeRangeIdx ? 600 : 400"
+                style="font-size: 12px; padding: 5px 12px; border-radius: 6px; cursor: pointer;">
+          {{ t }}
+        </button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+      <div style="flex: 3 1 400px; min-width: 0; width: 100%; box-sizing: border-box;">
+        <div [style.color]="C.textSec" style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; font-size: 12px;">
+          <span style="display: flex; align-items: center; gap: 5px;">
+            <span [style.background]="C.blue" style="display: inline-block; width: 20px; height: 2px; border-radius: 1px;"></span>Measured Wear
+          </span>
+          <span style="display: flex; align-items: center; gap: 5px;">
+            <span [style.borderTop]="'2px dashed ' + C.purple" style="display: inline-block; width: 20px; height: 0;"></span>Predicted
+          </span>
+          <span style="display: flex; align-items: center; gap: 5px;">
+            <span [style.background]="C.red" style="display: inline-block; width: 20px; height: 2px; border-radius: 1px;"></span>Failure Threshold ({{ FAIL_THRESHOLD }}%)
+          </span>
+          <span style="display: flex; align-items: center; gap: 5px;">
+            <span [style.borderTop]="'2px dashed ' + C.amber" style="display: inline-block; width: 20px; height: 0;"></span>Warning Zone ({{ WARN_THRESHOLD }}%)
+          </span>
+        </div>
+
+        <div style="height: 300px; width: 100%;" echarts [options]="chartOption" [autoResize]="true"></div>
+      </div>
+
+      <div style="flex: 1 1 220px; max-width: 200px; display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+        <div [style.background]="C.panel" [style.border]="'1px solid ' + C.border" style="border-radius: 10px; padding: 14px;">
+          <div [style.color]="C.textMuted" style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;">Live Wear Metrics</div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(26,45,80,0.3);">
+            <span [style.color]="C.textSec" style="font-size: 11px;">Current Wear</span>
+            <span [style.color]="C.blue" style="font-size: 13px; font-weight: 700;">{{ currentWearPct }}%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(26,45,80,0.3);">
+            <span [style.color]="C.textSec" style="font-size: 11px;">To Threshold</span>
+            <span [style.color]="C.amber" style="font-size: 13px; font-weight: 700;">{{ toThreshold.toFixed(1) }}%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(26,45,80,0.3);">
+            <span [style.color]="C.textSec" style="font-size: 11px;">ETA to Fail</span>
+            <span [style.color]="C.red" style="font-size: 13px; font-weight: 700;">~{{ etaToFailHours }}h</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 0;">
+            <span [style.color]="C.textSec" style="font-size: 11px;">Wear Rate</span>
+            <span [style.color]="C.textSec" style="font-size: 13px; font-weight: 700;">{{ wearRatePerHour }}</span>
+          </div>
+        </div>
+
+        <button (click)="openRulModal.emit()"
+                style="padding: 12px 10px; border-radius: 10px; border: 1px solid rgba(59,130,246,0.35); background: rgba(59,130,246,0.08); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
+          <lucide-angular [img]="BarChart2Icon" [size]="18" [color]="C.blue"></lucide-angular>
+          <span [style.color]="C.blue" style="font-size: 12px; font-weight: 600;">View Historical</span>
+          <span [style.color]="C.textSec" style="font-size: 11px;">RUL Distribution</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

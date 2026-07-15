@@ -1,0 +1,32 @@
+@import "variables";
+
+html {
+  font-size: $font-size-root; // 14px base
+
+  // Use fixed font size steps to avoid cross-platform differences caused by dynamic calculations
+  @media screen and (min-width: 1920px) {
+    font-size: 15px;
+  }
+
+  @media screen and (min-width: 2560px) {
+    font-size: 16px;
+  }
+
+  @media screen and (min-width: 3440px) {
+    font-size: 18px;
+  }
+}
+
+body {
+  font-family: Lato, Helvetica, sans-serif;
+  font-size: $font-size-base;
+  background: $gray-200;
+  color: $gray-800;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}

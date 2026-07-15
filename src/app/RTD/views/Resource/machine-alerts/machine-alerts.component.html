@@ -1,0 +1,81 @@
+<div class="">
+  <div class="row">
+    <div class="col-9">
+      <h1 class="mb-3">Resource Tracking</h1>
+      <div class="row col-12 pe-3 mt-5">
+          <div class="digital-twin ">
+            <img src="/assets/img/render-dark_v3.png" alt="">
+            <div class="machine-wrapper">
+              <div *ngFor="let item of machines"  (click)="navigateToMachine(item.mcName)"
+                   class="alert-indicator" [ngClass]="{'critical': item.mcStatus == 4, 'warning': item.mcStatus == 3, 'operating': item.mcStatus == 1, 'standby': item.mcStatus == 2 }" [ngStyle]="{'top': item.mcCoordY + '%' , 'left': item.mcCoordX + '%' }"></div>
+            </div>
+            <div class="machine-lengends">
+                <ul>
+                  <li><div class="alert-indicator critical"></div>Critical</li>
+                  <li><div class="alert-indicator warning"></div>Warning</li>
+                  <li><div class="alert-indicator operating"></div>Normal</li>
+                  <li><div class="alert-indicator standby"></div>Standby</li>
+                </ul>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="col-3">
+      <h1 class="mb-3">Machine Alerts</h1>
+      <div class="row col-12 pe-3 mt-5">
+        <kendo-grid #trackingInformationGrid
+                    [kendoGridBinding]="machineAlerts"
+                    class="rtd-dashboard-table"
+                    [pageSize]="pageSize"
+                    skip="0"
+                    [sortable]="true"
+                    [pageable]="true"
+                    scrollable="none"
+                    (pageChange)="onPageChange($event)"
+                    [selectable]="true"
+                    (selectionChange)="gridSelectionChange(trackingInformationGrid, $event)">
+          >
+          <kendo-grid-column [width]="50" class="k-text-center" title=" " field="mcAlertLevel">
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+
+              <div class="alert-indicator" [ngClass]="{'critical': dataItem.mcAlertLevel == 4, 'warning': dataItem.mcAlertLevel == 3}"></div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column  class="k-text-center" title="Machine" field="mcName"></kendo-grid-column>
+          <!--          <kendo-grid-column  class="k-text-center" title="Priority" field="mcAlertLevel">-->
+
+          <!--            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">-->
+
+          <!--              <div *ngIf="dataItem.mcAlertLevel == 4; then error else warning"></div>-->
+          <!--              <ng-template #error>Critical</ng-template>-->
+          <!--              <ng-template #warning>Warning</ng-template>-->
+          <!--            </ng-template>-->
+
+          <!--          </kendo-grid-column>-->
+          <kendo-grid-column  class="k-text-center" title="Time" field="mcAlertTriggeredTime"></kendo-grid-column>
+
+
+
+          <ng-template
+            kendoPagerTemplate
+            let-totalPages="totalPages"
+            let-currentPage="currentPage"
+          >
+
+            <kendo-grid-spacer></kendo-grid-spacer>
+            <kendo-pager-prev-buttons></kendo-pager-prev-buttons>
+            <kendo-pager-numeric-buttons
+              [buttonCount]="3"
+            ></kendo-pager-numeric-buttons>
+            <kendo-pager-next-buttons></kendo-pager-next-buttons>
+
+          </ng-template>
+
+
+        </kendo-grid>
+      </div>
+    </div>
+
+  </div>
+</div>

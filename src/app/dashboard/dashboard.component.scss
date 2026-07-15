@@ -1,0 +1,849 @@
+// ==============================================
+// Dashboard Styles - Modern Dark Theme
+// ==============================================
+
+// Color Palette
+$bg-primary: #0a0c0f;
+$bg-secondary: #12151a;
+$bg-card: #161a21;
+$border-color: #252a33;
+$border-subtle: #1e232b;
+
+$text-primary: #ffffff;
+$text-secondary: #8b95a5;
+$text-muted: #5a6474;
+
+$color-good: #10b981;
+$color-warning: #f59e0b;
+$color-critical: #ef4444;
+$color-info: #3b82f6;
+$color-purple: #8b5cf6;
+$color-cyan: #06b6d4;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 0.75rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.25rem;
+$spacing-xl: 1.5rem;
+
+// Border Radius
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+
+// ==============================================
+// Base Container
+// ==============================================
+.dashboard-container {
+  background: $bg-primary;
+  min-height: 100vh;
+  padding: $spacing-lg;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $text-primary;
+}
+
+// ==============================================
+// Cards Base
+// ==============================================
+.card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: $spacing-sm $spacing-lg;
+  border-bottom: 1px solid $border-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+    color: $text-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+}
+
+.card-body {
+  padding: $spacing-lg;
+}
+
+// ==============================================
+// Dashboard Layout
+// ==============================================
+.dashboard-row {
+  display: grid;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  &.first-row {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+// ==============================================
+// Card 1: Machine Info & RUL
+// ==============================================
+.machine-info-card {
+  .card-body {
+    padding: $spacing-lg;
+    padding-bottom: $spacing-sm;
+  }
+}
+
+.machine-info-content {
+  display: flex;
+  gap: $spacing-xl;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.machine-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $spacing-sm;
+  flex: 5;
+  min-width: 0;
+
+  .machine-name {
+    height: 20px;
+    line-height: 20px;
+    text-align: left;
+    padding-left: 0.5rem;
+  }
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $text-secondary;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.machine-photo-wrapper {
+  width: 100%;
+  height: 165px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $bg-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $border-subtle;
+}
+
+.machine-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.placeholder-icon {
+  width: 72px;
+  height: 72px;
+  color: $text-muted;
+  opacity: 0.5;
+}
+
+.machine-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $text-secondary;
+  margin: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// RUL Section
+.rul-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  flex: 5;
+  min-width: 0;
+}
+
+.rul-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $text-secondary;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  height: 20px;
+  line-height: 20px;
+  padding-left: 0.5rem;
+}
+
+// RUL Gauges
+.rul-gauges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 165px;
+  width: 100%;
+}
+
+.rul-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  flex: 1;
+  max-width: 50%;
+}
+
+// ==============================================
+// Water Gauge Styles
+// ==============================================
+.water-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.gauge-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $text-secondary;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.water-gauge-svg {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+// Background matches card background
+.gauge-background {
+  fill: $bg-card;
+  stroke: none;
+}
+
+// Main border - simple and clean
+.gauge-border {
+  fill: none;
+  stroke: $text-muted;
+  stroke-width: 1.5;
+  transition: stroke 0.3s ease;
+}
+
+// Water fill with smooth transition
+.water-fill {
+  opacity: 0.85;
+  animation: fillWater 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Wave animation
+.water-wave {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Glass shine overlay - more subtle
+.glass-shine {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+// Value text with shadow
+.gauge-value-shadow {
+  font-size: 22px;
+  font-weight: 700;
+  fill: rgba(0, 0, 0, 0.6);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+.gauge-value {
+  font-size: 22px;
+  font-weight: 700;
+  fill: $text-primary;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+// Animation on load
+@keyframes fillWater {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+// Hover effect - subtle lift and border highlight
+.water-gauge-container:hover .water-gauge-svg {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  transform: translateY(-2px);
+}
+
+.water-gauge-container:hover .gauge-border {
+  stroke: $text-muted;
+}
+
+// ==============================================
+// Card 2: Machine Status
+// ==============================================
+.machine-status-card {
+  display: flex;
+  flex-direction: column;
+
+  .card-body {
+    padding: $spacing-lg;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+  width: auto;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-lg $spacing-md;
+  min-height: 90px;
+  min-width: 160px;
+  background: $bg-secondary;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $border-color;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.status-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  &.rpm {
+    background: rgba($color-info, 0.15);
+    color: $color-info;
+  }
+
+  &.feedrate {
+    background: rgba($color-warning, 0.15);
+    color: $color-warning;
+  }
+
+  &.cutting {
+    background: rgba($color-good, 0.15);
+    color: $color-good;
+  }
+
+  &.not-cutting {
+    background: rgba($color-critical, 0.15);
+    color: $color-critical;
+  }
+
+  &.program {
+    background: rgba($color-purple, 0.15);
+    color: $color-purple;
+  }
+
+  &.tool {
+    background: rgba($color-good, 0.15);
+    color: $color-good;
+  }
+
+  &.toolname {
+    background: rgba($color-purple, 0.15);
+    color: $color-purple;
+  }
+}
+
+.status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+
+  &.rpm {
+    color: $color-info;
+  }
+
+  &.feedrate {
+    color: $color-warning;
+  }
+
+  &.cutting {
+    color: $color-good;
+  }
+
+  &.not-cutting {
+    color: $color-critical;
+  }
+
+  &.program {
+    color: $color-purple;
+  }
+
+  &.tool {
+    color: $color-good;
+  }
+
+  &.toolname {
+    color: $color-purple;
+  }
+}
+
+.status-unit {
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  opacity: 0.8;
+
+  &.feedrate {
+    color: $color-warning;
+  }
+}
+
+// ==============================================
+// Card 3: Sensor Data
+// ==============================================
+.sensor-data-card {
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .card-body {
+    padding: $spacing-lg;
+  }
+}
+
+// Main Tabs
+.tab-nav.main-tabs {
+  display: flex;
+  gap: 0.25rem;
+  background: $bg-secondary;
+  padding: 0.25rem;
+  border-radius: $radius-sm;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.8rem;
+  color: $text-secondary;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &:hover {
+    color: $text-primary;
+    background: rgba($color-info, 0.1);
+  }
+
+  &.active {
+    background: $color-info;
+    color: $text-primary;
+    box-shadow: 0 2px 8px rgba($color-info, 0.4);
+  }
+}
+
+// Sub Tabs (Raw / FFT)
+.sub-tab-nav {
+  display: flex;
+  gap: 0.25rem;
+  background: $bg-secondary;
+  padding: 0.2rem;
+  border-radius: $radius-sm;
+}
+
+.sub-tab-btn {
+  background: transparent;
+  border: none;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  color: $text-secondary;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+
+  &:hover {
+    color: $text-primary;
+    background: rgba($color-purple, 0.1);
+  }
+
+  &.active {
+    background: $color-purple;
+    color: $text-primary;
+    box-shadow: 0 2px 6px rgba($color-purple, 0.4);
+  }
+}
+
+// Charts Container
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+
+  // Single AE sensor layout - full width
+  &.ae-single {
+    grid-template-columns: 1fr;
+  }
+}
+
+// AE sensor full width chart
+.ae-full-width {
+  .chart-item {
+    .chart-wrapper {
+      .chart-area {
+        svg {
+          height: 120px; // Reduced from 200px
+        }
+      }
+
+      .y-axis {
+        height: 120px; // Match chart height
+      }
+    }
+  }
+
+  // Thinner lines for AE charts
+  .axis-line {
+    stroke-width: 0.5;
+  }
+
+  .chart-line {
+    stroke-width: 0.5;
+  }
+}
+
+// Chart Group - wrapper with external title
+.chart-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.chart-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $text-secondary;
+  margin: 0;
+  padding-left: $spacing-xs;
+}
+
+.chart-item {
+  background: $bg-secondary;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  border: 1px solid $border-subtle;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+
+  h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  .chart-unit {
+    font-size: 0.7rem;
+    color: $text-muted;
+    background: $bg-primary;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+}
+
+.chart-wrapper {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 30px;
+  padding-right: 4px;
+  height: 120px;
+
+  span {
+    font-size: 0.6rem;
+    color: $text-muted;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    line-height: 1;
+  }
+}
+
+.chart-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+// Vertical axis line
+.axis-line {
+  stroke: $text-muted;
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.line-chart {
+  width: 100%;
+  height: 120px;
+  background: transparent;
+  // Removed border-radius to prevent axis-line clipping
+  overflow: visible;
+}
+
+.grid-line {
+  stroke: $border-color;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+
+  &.center {
+    stroke: $text-muted;
+    stroke-width: 1;
+    opacity: 0.3;
+    stroke-dasharray: none;
+  }
+
+  &.zero-line {
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+    opacity: 0.5;
+  }
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 1.5;
+
+  &.x-line {
+    stroke: $color-good;
+  }
+
+  &.y-line {
+    stroke: $color-info;
+  }
+
+  &.z-line {
+    stroke: $color-warning;
+  }
+
+  &.ae1-line {
+    stroke: $color-cyan;
+  }
+
+  &.ae2-line {
+    stroke: $color-purple;
+  }
+
+  &.ae3-line {
+    stroke: $color-warning;
+  }
+}
+
+.chart-fill {
+  opacity: 0.2;
+
+  &.x-fill {
+    fill: $color-good;
+  }
+
+  &.y-fill {
+    fill: $color-info;
+  }
+
+  &.z-fill {
+    fill: $color-warning;
+  }
+
+  &.ae1-fill {
+    fill: $color-cyan;
+  }
+
+  &.ae2-fill {
+    fill: $color-purple;
+  }
+
+  &.ae3-fill {
+    fill: $color-warning;
+  }
+}
+
+.x-axis {
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-xs 0 0;
+
+  span {
+    font-size: 0.6rem;
+    color: $text-muted;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+}
+
+// FFT Chart specific
+.fft-chart {
+  border-radius: $radius-sm $radius-sm 0 0;
+}
+
+// ==============================================
+// Responsive Design
+// ==============================================
+@media (max-width: 1400px) {
+  .dashboard-row.first-row {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-row.first-row {
+    grid-template-columns: 1fr;
+  }
+
+  .machine-info-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .machine-identity {
+    flex: unset;
+    width: 100%;
+  }
+
+  .rul-section {
+    flex: unset;
+    width: 100%;
+  }
+
+  .rul-gauges {
+    justify-content: center;
+  }
+
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: $spacing-md;
+  }
+
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rul-gauges {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tab-nav.main-tabs,
+  .sub-tab-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .machine-identity {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

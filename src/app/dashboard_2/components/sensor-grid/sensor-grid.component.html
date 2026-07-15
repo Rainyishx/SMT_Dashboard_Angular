@@ -1,0 +1,108 @@
+<section style="margin-bottom: 24px; width: 100%; min-width: 0; box-sizing: border-box;">
+  <div [style.background]="C.card" [style.border]="'1px solid ' + C.border" style="border-radius: 12px; padding: 20px 22px; width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden;">
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+      <h2 [style.color]="C.text" style="font-size: 15px; font-weight: 700; margin: 0 0 3px;">Real-time Raw Data</h2>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+  
+
+        <div [style.background]="C.cardInner" [style.border]="'1px solid ' + C.border" style="display: flex; gap: 2px; padding: 3px; border-radius: 9px;">
+          <button (click)="setViewMode('wave')"
+                  [style.background]="viewMode === 'wave' ? C.blue : 'transparent'"
+                  [style.color]="viewMode === 'wave' ? '#fff' : C.textSec"
+                  [style.fontWeight]="viewMode === 'wave' ? 700 : 400"
+                  style="padding: 5px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px;">
+            Waveform
+          </button>
+          <button (click)="setViewMode('fft')"
+                  [style.background]="viewMode === 'fft' ? C.blue : 'transparent'"
+                  [style.color]="viewMode === 'fft' ? '#fff' : C.textSec"
+                  [style.fontWeight]="viewMode === 'fft' ? 700 : 400"
+                  style="padding: 5px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px;">
+            FFT Spectrum
+          </button>
+        </div>
+
+        <div [style.background]="C.border" style="width: 1px; height: 32px;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button *ngFor="let td of allToolSensorData; let idx = index"
+                  (click)="setTool(idx)"
+                  [style.border]="'1px solid ' + (idx === activeToolIdx ? STATUS_DOT[td.status] + '70' : C.border)"
+                  [style.background]="idx === activeToolIdx ? (STATUS_DOT[td.status] + '18') : 'transparent'"
+                  [style.color]="idx === activeToolIdx ? STATUS_DOT[td.status] : C.textSec"
+                  [style.fontWeight]="idx === activeToolIdx ? 700 : 500"
+                  style="display: flex; align-items: center; gap: 9px; padding: 8px 18px; border-radius: 9px; cursor: pointer; font-size: 13px;">
+            <span [style.background]="STATUS_DOT[td.status]"
+                  [style.boxShadow]="idx === activeToolIdx ? ('0 0 8px ' + STATUS_DOT[td.status]) : 'none'"
+                  style="width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;"></span>
+            {{ td.toolLabel }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div style="display: flex; gap: 14px; margin-bottom: 12px; align-items: center; flex-wrap: wrap;">
+      <div *ngFor="let ch of CHANNEL_ORDER" style="display: flex; align-items: center; gap: 5px;">
+        <div [style.background]="toolData.channels[ch].color" style="width: 10px; height: 2px; border-radius: 1px;"></div>
+        <span [style.color]="C.textSec" style="font-size: 10px;">{{ toolData.channels[ch].label }}</span>
+      </div>
+    </div>
+
+
+    
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div [style.background]="C.cardInner" [style.border]="'1px solid ' + C.border" style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 8px;">
+        <div [style.background]="STATUS_DOT[toolData.status]" [style.boxShadow]="'0 0 6px ' + STATUS_DOT[toolData.status]" style="width: 8px; height: 8px; border-radius: 50%;"></div>
+        <span [style.color]="C.text" style="font-size: 13px; font-weight: 700;">{{ toolData.toolLabel }}</span>
+        <span [style.background]="STATUS_DOT[toolData.status] + '15'"
+              [style.border]="'1px solid ' + STATUS_DOT[toolData.status] + '30'"
+              [style.color]="STATUS_DOT[toolData.status]"
+              style="font-size: 9px; padding: 2px 7px; border-radius: 4px; font-weight: 600; letter-spacing: 0.07em;">
+          {{ toolData.status.toUpperCase() }}
+        </span>
+        <span [style.color]="C.textMuted" style="margin-left: auto; font-size: 10px;">
+          {{ toolData.sampleRateHz.toLocaleString() }} Hz · 200 ms window · 1024 samples
+        </span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div *ngFor="let chKey of CHANNEL_ORDER"
+             [style.border]="'1px solid ' + C.border"
+             [style.borderLeft]="'3px solid ' + toolData.channels[chKey].color"
+             [style.background]="C.cardInner"
+             style="border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; box-sizing: border-box;">
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <lucide-angular [img]="CHANNEL_ICONS[chKey]" [size]="12" [color]="toolData.channels[chKey].color"></lucide-angular>
+              <span [style.color]="C.text" style="font-size: 11px; font-weight: 700;">{{ toolData.channels[chKey].label }}</span>
+              <span [style.color]="toolData.channels[chKey].color"
+                    [style.background]="toolData.channels[chKey].color + '15'"
+                    [style.border]="'1px solid ' + toolData.channels[chKey].color + '25'"
+                    style="font-size: 9px; padding: 1px 5px; border-radius: 4px;">
+                {{ toolData.channels[chKey].unit }}
+              </span>
+            </div>
+
+            <div style="display: flex; gap: 6px;">
+              <div *ngFor="let s of statColumns(toolData.channels[chKey], chKey === 'temp')"
+                   [style.background]="toolData.channels[chKey].color + '0d'"
+                   [style.border]="'1px solid ' + toolData.channels[chKey].color + '20'"
+                   style="display: flex; flex-direction: column; align-items: center; padding: 3px 8px; border-radius: 6px;">
+                <span [style.color]="C.textMuted" style="font-size: 8px; letter-spacing: 0.06em; text-transform: uppercase;">{{ s.label }}</span>
+                <span [style.color]="toolData.channels[chKey].color" style="font-size: 11px; font-weight: 700;">{{ s.value }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 130px; width: 100%; background: #06090f; border-radius: 7px; padding: 3px 0; box-sizing: border-box;"
+               echarts [options]="chartOptionFor(toolData.channels[chKey])" [autoResize]="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

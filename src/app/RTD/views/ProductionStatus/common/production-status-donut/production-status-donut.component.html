@@ -1,0 +1,18 @@
+<kendo-chart [seriesColors]="colorSeries">
+  <kendo-chart-area background="#fff" > </kendo-chart-area>
+  <ng-template kendoChartDonutCenterTemplate>
+    <h2 class="subtle">{{(value * 1).toFixed(1)}}</h2>
+    <span class="subtle">(%)</span>
+  </ng-template>
+  <kendo-chart-series>
+    <kendo-chart-series-item
+      type="donut"
+      [data]="dataSeries"
+      [holeSize]="holeSize"
+      categoryField="kind"
+      field="share"
+    >
+    </kendo-chart-series-item>
+  </kendo-chart-series>
+  <kendo-chart-legend [visible]="false"></kendo-chart-legend>
+</kendo-chart>

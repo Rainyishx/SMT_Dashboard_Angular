@@ -1,0 +1,108 @@
+<div class="">
+  <div class="row">
+    <div class="col-6">
+      <h1 class="mb-3">Machine Output</h1>
+      <div class="row col-12 pe-3 mt-5">
+        <kendo-grid #trackingInformationGrid
+          [kendoGridBinding]="trackingInformation"
+          class="rtd-dashboard-table"
+          [pageSize]="pageSize"
+          skip="0"
+          [sortable]="true"
+          [pageable]="true"
+          scrollable="none"
+          (pageChange)="onPageChange($event)"
+          [selectable]="true"
+          (selectionChange)="gridSelectionChange(trackingInformationGrid, $event)">
+        >
+          <kendo-grid-column  class="k-text-center" title="Machine Group" field="locationName"></kendo-grid-column>
+          <kendo-grid-column-group
+            title="Output"
+          >
+            <kendo-grid-column class="k-text-center" title="Plan" field="outputPlan" ></kendo-grid-column>
+            <kendo-grid-column class="k-text-center"  title="Actual" field="outputActual" >
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+
+                <span [ngClass]="{'success': dataItem.outputActualValueStatus == 0, 'error' : dataItem.outputActualValueStatus == 1 }">{{dataItem.outputActual}}</span>
+
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid-column-group>
+
+          <kendo-grid-column-group
+            title="MNA"
+          >
+            <kendo-grid-column class="k-text-center" title="Target"  field="MNATarget" ></kendo-grid-column>
+            <kendo-grid-column class="k-text-center" title="Actual" field="MNAActual" >
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+
+                <span [ngClass]="{'success': dataItem.MNAActualValueStatus == 0, 'error' : dataItem.MNAActualValueStatus == 1 }">{{dataItem.MNAActual}}</span>
+
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid-column-group>
+
+<!--          <kendo-grid-column-group-->
+<!--            title="FG"-->
+<!--          >-->
+<!--            <kendo-grid-column class="k-text-center" title="Target"  field="FGTarget" ></kendo-grid-column>-->
+<!--            <kendo-grid-column class="k-text-center" title="Actual"  field="FGActual">-->
+<!--              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">-->
+
+<!--                <span [ngClass]="{'success': dataItem.FGActualValueStatus == 0, 'error' : dataItem.FGActualValueStatus == 1 }">{{dataItem.FGActual}}</span>-->
+
+<!--              </ng-template>-->
+<!--            </kendo-grid-column>-->
+<!--          </kendo-grid-column-group>-->
+
+          <ng-template
+            kendoPagerTemplate
+            let-totalPages="totalPages"
+            let-currentPage="currentPage"
+          >
+
+            <kendo-grid-spacer></kendo-grid-spacer>
+            <kendo-pager-prev-buttons></kendo-pager-prev-buttons>
+            <kendo-pager-numeric-buttons
+              [buttonCount]="3"
+            ></kendo-pager-numeric-buttons>
+            <kendo-pager-next-buttons></kendo-pager-next-buttons>
+
+          </ng-template>
+
+
+        </kendo-grid>
+      </div>
+    </div>
+    <div class="col-6">
+
+      <h1>Effeciency OEE</h1>
+      <div class="row " *ngFor="let item of oeeInformation">
+
+        <div class="col-12">
+          <h2 class="subtle">{{item.Location}}</h2>
+        </div>
+        <div class="col-3 d-flex flex-column align-items-center production-status-donut">
+          <h2 class="subtle">OEE</h2>
+          <app-production-status-donut [dataSeries]="item.oeeDataSeries" [colorSeries]="item.oeeColorSeries" [value]="item.oee"></app-production-status-donut>
+        </div>
+        <div class="col-3 d-flex flex-column align-items-center production-status-donut">
+          <h2 class="subtle">Performance</h2>
+          <app-production-status-donut [dataSeries]="item.pDataSeries" [colorSeries]="item.pColorSeries" [value]="item.pValue"></app-production-status-donut>
+        </div>
+
+        <div class="col-3 d-flex flex-column align-items-center production-status-donut">
+          <h2 class="subtle">Availability</h2>
+          <app-production-status-donut [dataSeries]="item.aDataSeries" [colorSeries]="item.aColorSeries" [value]="item.aValue"></app-production-status-donut>
+        </div>
+
+        <div class="col-3 d-flex flex-column align-items-center production-status-donut">
+          <h2 class="subtle">Quality</h2>
+          <app-production-status-donut [dataSeries]="item.qDataSeries" [colorSeries]="item.qColorSeries" [value]="item.qValue"></app-production-status-donut>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>

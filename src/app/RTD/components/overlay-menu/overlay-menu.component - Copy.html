@@ -1,0 +1,62 @@
+<h1 class="navigation-header">Navigation</h1>
+
+<kendo-tilelayout
+  class="mt-1"
+  [columns] = "2"
+  [reorderable]="true"
+  (reorder)="onDisableReorder($event)"
+>
+
+  <kendo-tilelayout-item *ngFor="let item of sideBarItems; index as index"
+                         [row]="item.row"
+                         [col]="item.column">
+    <!-- <kendo-tilelayout-item-header (click)="click(index, $event)" style="padding: 3rem 0;" > -->
+     <!-- <div class="row">
+      <div class="col-md-6" [style.background]="'no-repeat url(../../../../assets/img/' + item.img + ')'">
+        <img alt='' class="k-card-image" draggable="false" src='{{ "../../../../assets/img/" + item.img  }}'  style="width: 15%;" />
+      </div>
+      <div class="col-md-6">
+        <h3 style="margin-left:0rem;">{{item.name}}</h3>
+     </div>
+     </div> -->
+      
+      <!-- <div> -->
+        
+        <!-- <kendo-icon [name]="item.icon" [style.background]="'no-repeat url(../../../../assets/img/' + item.img + ')'"></kendo-icon> -->
+        <!-- <div class="wrap">
+          <kendo-avatar
+            width="153px"
+            height="53px"
+            imageSrc='{{ "../../../../assets/img/" + item.img  }}'
+          ></kendo-avatar>
+        </div> -->
+        <!-- <img alt=''  draggable="false" src='{{ "../../../../assets/img/" + item.img  }}'  style="width: 25%;" />
+        <h3 style="margin-left:0rem;">{{item.name}}</h3>
+      </div> -->
+
+    <!-- </kendo-tilelayout-item-header> -->
+    <kendo-tilelayout-item-body [style.background]="'no-repeat url(../../../../assets/img/' + item.img + ')'">
+      <!-- <img alt=''  draggable="false" src='{{ "../../../../assets/img/" + item.img  }}'  style="width: 25%;" /> -->
+        <h3 style="margin-left:0rem;">{{item.name}}</h3>
+    </kendo-tilelayout-item-body>
+  </kendo-tilelayout-item>
+
+  <kendo-tilelayout-item
+
+    [row]="1"
+    [col]="1"
+    [reorderable]="false"
+    [rowSpan]="2"
+    [colSpan]="3"
+  >
+    <!-- <kendo-tilelayout-item-header class="center-four">
+        <h3 class="k-icon k-i-overlap"></h3>
+        <h3>Drag the screens here to view</h3>
+    </kendo-tilelayout-item-header>
+    <kendo-tilelayout-item-body>
+
+    </kendo-tilelayout-item-body> -->
+  </kendo-tilelayout-item>
+
+
+</kendo-tilelayout>

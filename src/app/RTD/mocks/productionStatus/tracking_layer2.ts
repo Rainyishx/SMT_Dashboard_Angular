@@ -1,0 +1,110 @@
+export const getTrackingLayer2 = () => {
+  // console.log("GET TRACKING LAYER 2");
+
+  const response = {
+    statusMessage: "Successful",
+    statusCode: "200",
+    timeStamp: "2020-07-20T17:33:29",
+    GUID: "5BE1F2F0-985E-45D9-AEC4-A36D6DA387B0",
+    data: [
+      {
+        lineName: "A-Team #1",
+        plan: "85491",
+        actual: "82137",
+        planvsactual: (Math.floor(Math.random() * 100) + 1).toString(),
+        planActualValueStatus: "0",
+        progress: "89",
+        progressValueStatus: "1",
+        onTime: "100",
+        onTimeValueStatus: "0",
+        change: "93",
+        changeValueStatus: "1",
+      },
+      {
+        lineName: "A-Team #2",
+        plan: "80136",
+        actual: "75491",
+        planvsactual: "94",
+        planActualValueStatus: "1",
+        progress: "88",
+        progressValueStatus: "0",
+        onTime: "96",
+        onTimeValueStatus: "0",
+        change: "98",
+        changeValueStatus: "1",
+      },
+      {
+        lineName: "Baracus #1",
+        plan: "91653",
+        actual: "86742",
+        planvsactual: "95",
+        planActualValueStatus: "0",
+        progress: "97",
+        progressValueStatus: "0",
+        onTime: "98",
+        onTimeValueStatus: "1",
+        change: "100",
+        changeValueStatus: "1",
+      },
+      {
+        lineName: "Baracus #2",
+        plan: "90144",
+        actual: "81653",
+        planvsactual: "91",
+        planActualValueStatus: "1",
+        progress: "85",
+        progressValueStatus: "1",
+        onTime: "93",
+        onTimeValueStatus: "0",
+        change: "97",
+        changeValueStatus: "1",
+      },
+      {
+        lineName: "Baracus #3",
+        plan: "80725",
+        actual: "72600",
+        planvsactual: "90",
+        planActualValueStatus: "0",
+        progress: "85",
+        progressValueStatus: "1",
+        onTime: "98",
+        onTimeValueStatus: "1",
+        change: "95",
+        changeValueStatus: "0",
+      },
+      {
+        lineName: "Chimera Line #1",
+        plan: "80558",
+        actual: "72549",
+        planvsactual: "90",
+        planActualValueStatus: "0",
+        progress: "86",
+        progressValueStatus: "0",
+        onTime: "99",
+        onTimeValueStatus: "0",
+        change: "98",
+        changeValueStatus: "0",
+      },
+      {
+        lineName: "Chimera Line #2",
+        plan: "96560",
+        actual: "89020",
+        planvsactual: "92",
+        planActualValueStatus: "0",
+        progress: "85",
+        progressValueStatus: "0",
+        onTime: "96",
+        onTimeValueStatus: "1",
+        change: "100",
+        changeValueStatus: "0",
+      },
+    ],
+  };
+
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve({ data: response.data });
+    }, 100);
+  });
+};
+
